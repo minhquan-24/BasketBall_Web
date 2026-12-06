@@ -8,6 +8,9 @@ class User {
     public $email;
     public $password; 
     public $name;
+    public $phone;
+    public $address;
+    public $playstyle;
     public $role;
     public $created_at;
 
@@ -15,19 +18,40 @@ class User {
         $this->conn = $db;
     }
 
+    private function ensureProfileColumns() {
+        $cols = [
+            'phone' => "VARCHAR(30) DEFAULT NULL",
+            'address' => "TEXT DEFAULT NULL",
+            'playstyle' => "VARCHAR(50) DEFAULT NULL",
+        ];
+        foreach ($cols as $col => $def) {
+            try {
+                $this->conn->exec("ALTER TABLE `users` ADD COLUMN `{$col}` {$def}");
+            } catch (Exception $e) {
+                // Column already exists
+            }
+        }
+    }
     
     public function create() {
-        $query = "INSERT INTO " . $this->table_name . " (name, email, password) VALUES (:name, :email, :password)";
+        $this->ensureProfileColumns();
+        $query = "INSERT INTO " . $this->table_name . " (name, email, password, phone, address, playstyle) VALUES (:name, :email, :password, :phone, :address, :playstyle)";
         
         $stmt = $this->conn->prepare($query);
 
         $this->name = htmlspecialchars(strip_tags($this->name));
         $this->email = htmlspecialchars(strip_tags($this->email)); 
+        $this->phone = htmlspecialchars(strip_tags($this->phone ?? ''));
+        $this->address = htmlspecialchars(strip_tags($this->address ?? ''));
+        $this->playstyle = htmlspecialchars(strip_tags($this->playstyle ?? ''));
         $password_hash = password_hash($this->password, PASSWORD_DEFAULT);
 
         $stmt->bindParam(":email", $this->email);  
         $stmt->bindParam(":password", $password_hash); 
         $stmt->bindParam(":name", $this->name);
+        $stmt->bindParam(":phone", $this->phone);
+        $stmt->bindParam(":address", $this->address);
+        $stmt->bindParam(":playstyle", $this->playstyle);
         
         if ($stmt->execute()) {
             return true;

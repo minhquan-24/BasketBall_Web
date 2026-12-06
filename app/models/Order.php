@@ -8,12 +8,30 @@ class Order {
         $this->conn = $db;
     }
 
+    private function ensurePaidStatusEnum() {
+        try {
+            $this->conn->exec("ALTER TABLE `orders` MODIFY COLUMN `status` ENUM('pending','confirmed','paid','shipping','delivered','cancelled') NOT NULL DEFAULT 'confirmed'");
+        } catch (Exception $e) {
+            // Ignore if already updated or insufficient privileges
+        }
+    }
+
     public function create ($user_id, $customer_info, $cart_items){
+        $this->ensurePaidStatusEnum();
+        $payment_method = $customer_info['payment_method'] ?? 'cod';
+        $initial_status = in_array($payment_method, ['bank', 'momo']) ? 'paid' : 'confirmed';
+        $payment_label = ($payment_method === 'bank')
+            ? 'Chuyển khoản QR (Đã thanh toán)'
+            : (($payment_method === 'momo') ? 'Ví MoMo/ZaloPay (Đã thanh toán)' : 'Thanh toán khi nhận hàng (COD)');
+
+        $raw_note = trim($customer_info['note'] ?? '');
+        $combined_note = $raw_note !== '' ? "[{$payment_label}] " . $raw_note : "[{$payment_label}]";
+
         try {
             $this->conn->beginTransaction();
             $query = "INSERT INTO " . $this->table_name . " 
                       (user_id, total_money, fullname, phone, address, note, status)
-                      VALUES (:user_id, :total, :name, :phone, :addr, :note, 'pending')";
+                      VALUES (:user_id, :total, :name, :phone, :addr, :note, :status)";
 
             $stmt = $this->conn->prepare($query);
             $total_money = 0;
@@ -27,7 +45,8 @@ class Order {
                 ':name' => $customer_info['fullname'],
                 ':phone' => $customer_info['phone'],
                 ':addr' => $customer_info['address'],
-                ':note' => $customer_info['note'] ?? ''
+                ':note' => $combined_note,
+                ':status' => $initial_status
             ]);
 
             $order_id = $this->conn->lastInsertId();
@@ -98,6 +117,7 @@ class Order {
     }
     
     public function updateStatus($id, $status) {
+        $this->ensurePaidStatusEnum();
         $query = "UPDATE " . $this->table_name . " SET status = ? WHERE id = ?";
         $stmt = $this->conn->prepare($query);
         return $stmt->execute([$status, $id]);
@@ -109,7 +129,7 @@ class Order {
     $stmt_check->execute([$order_id]);
     $row = $stmt_check->fetch(PDO::FETCH_ASSOC);
 
-    if ($row && $row['status'] === 'pending') {
+    if ($row && in_array($row['status'], ['pending', 'confirmed'])) {
         $query = "UPDATE " . $this->table_name . " SET status = 'cancelled' WHERE id = ?";
         $stmt = $this->conn->prepare($query);
         return $stmt->execute([$order_id]);

@@ -56,8 +56,9 @@
                         <select name="status" class="form-select mb-3">
                             <option value="pending" <?php echo $order['status']=='pending'?'selected':''; ?>>Chờ xác nhận</option>
                             <option value="confirmed" <?php echo $order['status']=='confirmed'?'selected':''; ?>>Đã xác nhận</option>
+                            <option value="paid" <?php echo $order['status']=='paid'?'selected':''; ?>>Đã thanh toán</option>
                             <option value="shipping" <?php echo $order['status']=='shipping'?'selected':''; ?>>Đang giao hàng</option>
-                            <option value="delivered" <?php echo $order['status']=='delivered'?'selected':''; ?>>Giao thành công</option>
+                            <option value="delivered" <?php echo $order['status']=='delivered'?'selected':''; ?>>Đã giao thành công</option>
                             <option value="cancelled" <?php echo $order['status']=='cancelled'?'selected':''; ?>>Hủy đơn</option>
                         </select>
                         <button type="submit" class="btn btn-success w-100">Cập nhật</button>

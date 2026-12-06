@@ -26,10 +26,10 @@ document.addEventListener('DOMContentLoaded', function() {
                                 item.href = `index.php?controller=products&action=show&id=${product.id}`;
                                 item.className = 'list-group-item list-group-item-action d-flex align-items-center p-2';
                                 item.innerHTML = `
-                                    <img src="${product.image_url}" width=50" height="50" class="me-3 rounded border" style="object-fit:cover;">
+                                    <img src="${product.image_url}" width="50" height="50" class="me-3 rounded border" style="object-fit:contain; background:#f8fafc;">
                                     <div>
-                                        <div class="text-white small">${product.name}</div>
-                                        <small class="text-danger">${price} VNĐ</small>
+                                        <div class="text-dark fw-semibold small">${product.name}</div>
+                                        <small class="text-danger fw-bold">${price} VNĐ</small>
                                     </div>
                                 `;
                                 resultsContainer.appendChild(item);

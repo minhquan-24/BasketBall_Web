@@ -26,17 +26,19 @@
                 <td>
                     <?php 
                         $status_color = [
-                            'pending' => 'bg-warning',
-                            'confirmed' => 'bg-info',
-                            'shipping' => 'bg-primary',
+                            'pending' => 'bg-warning text-dark',
+                            'confirmed' => 'bg-info text-dark',
+                            'paid' => 'bg-primary',
+                            'shipping' => 'bg-warning text-dark',
                             'delivered' => 'bg-success',
                             'cancelled' => 'bg-danger'
                         ];
                         $status_label = [
                             'pending' => 'Chờ xác nhận',
                             'confirmed' => 'Đã xác nhận',
+                            'paid' => 'Đã thanh toán',
                             'shipping' => 'Đang giao',
-                            'delivered' => 'Đã giao',
+                            'delivered' => 'Đã giao thành công',
                             'cancelled' => 'Đã hủy'
                         ];
                     ?>
