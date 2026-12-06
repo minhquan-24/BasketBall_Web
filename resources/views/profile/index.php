@@ -1,8 +1,8 @@
-<div class="container mt-5">
+<div class="py-3">
     <div class="row justify-content-center">
         <div class="col-md-8 col-lg-6">
-            <div class="card shadow border-0 rounded-3">
-                <div class="card-header bg-primary text-white text-center py-4 rounded-top">
+            <div class="card shadow border-0 rounded-4 overflow-hidden">
+                <div class="card-header text-white text-center py-4" style="background: linear-gradient(135deg, #0f131a, #ff5722);">
                     <div class="d-inline-flex align-items-center justify-content-center bg-white text-primary rounded-circle shadow-sm mb-3" 
                          style="width: 80px; height: 80px; font-size: 2.5rem; font-weight: bold;">
                         <?php echo strtoupper(substr($user->name, 0, 1)); ?>

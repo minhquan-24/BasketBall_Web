@@ -2,31 +2,45 @@
    BASKETBALL4LIFE - CORE THEME & MOTION STYLESHEET
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap');
 
 :root {
     --bb-orange: #ff5722;
-    --bb-orange-hover: #f44336;
+    --bb-orange-hover: #e64a19;
     --bb-orange-glow: rgba(255, 87, 34, 0.45);
     --bb-gold: #ffb703;
-    --bb-dark: #11141a;
-    --bb-dark-card: #181d26;
-    --bb-dark-surface: #222834;
+    --bb-dark: #0f131a;
+    --bb-dark-card: #171c26;
+    --bb-dark-surface: #202736;
     --bb-court-wood: #c68642;
     --bb-court-line: rgba(255, 255, 255, 0.15);
     --bb-text-light: #f8fafc;
-    --bb-text-muted: #94a3b8;
-    --bb-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    --bb-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
-    --bb-shadow-md: 0 10px 25px rgba(0, 0, 0, 0.14);
+    --bb-text-muted: #64748b;
+    --bb-transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --bb-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+    --bb-shadow-md: 0 12px 28px rgba(15, 23, 42, 0.12);
     --bb-shadow-glow: 0 0 25px rgba(255, 87, 34, 0.35);
 }
 
 body {
-    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #1e293b;
-    background-color: #f8f9fa;
+    font-family: 'Be Vietnam Pro', 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #0f172a;
+    background-color: #f4f6f9;
     overflow-x: hidden;
+}
+
+.font-display {
+    font-family: 'Bebas Neue', 'Montserrat', sans-serif;
+    letter-spacing: 0.8px;
+}
+
+.container-wide {
+    width: 100%;
+    max-width: 1520px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
 }
 
 /* ==========================================================================
@@ -1272,4 +1286,339 @@ body {
     .mascot-spinning-ball {
         animation: none !important;
     }
+}
+
+/* ==========================================================================
+   FIRE TEXT ANIMATION EFFECT (GIF BACKGROUND CLIP)
+   ========================================================================== */
+.fire-text {
+    display: inline-block;
+    font-family: 'Bebas Neue', 'Montserrat', sans-serif;
+    font-size: 1.75rem;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    background-color: #ff6a00;
+    background-image: url('../images/fire.gif?v=2');
+    background-repeat: repeat-x;
+    background-position: center bottom;
+    background-size: 210px 105%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 0 10px rgba(255, 94, 0, 0.6));
+}
+
+/* ==========================================================================
+   SUB-HEADER SEARCH BAR & TOPBAR REFINEMENTS
+   ========================================================================== */
+.bb-topbar {
+    background: linear-gradient(90deg, #0b0e14 0%, #151b26 50%, #0b0e14 100%);
+    border-bottom: 1px solid rgba(255, 87, 34, 0.25);
+}
+
+.bb-topbar .nav-link {
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: var(--bb-transition);
+}
+
+.bb-topbar .nav-link:hover {
+    color: var(--bb-gold) !important;
+}
+
+.bb-search-strip {
+    background: linear-gradient(180deg, #151b26 0%, #1c2433 100%);
+    border-bottom: 2px solid rgba(255, 87, 34, 0.35);
+    padding: 0.75rem 0;
+}
+
+.bb-search-box {
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 4px 6px 4px 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    border: 2px solid transparent;
+    transition: var(--bb-transition);
+}
+
+.bb-search-box:focus-within {
+    border-color: var(--bb-orange);
+    box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.22);
+}
+
+.bb-search-box input {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    font-size: 0.95rem;
+    color: #0f172a;
+}
+
+.bb-search-btn {
+    background: linear-gradient(135deg, #ff5722, #ff8f00);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.45rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+    transition: var(--bb-transition);
+}
+
+.bb-search-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(255, 87, 34, 0.45);
+    color: #fff;
+}
+
+.search-hot-chip {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: var(--bb-transition);
+}
+
+.search-hot-chip:hover {
+    background: var(--bb-orange);
+    color: #fff;
+    border-color: var(--bb-orange);
+}
+
+/* ==========================================================================
+   NBA GAMEDAY TRACKER
+   ========================================================================== */
+.nba-tracker-section {
+    background: linear-gradient(135deg, #0d121c 0%, #172033 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    color: #fff;
+    box-shadow: var(--bb-shadow-md);
+}
+
+.nba-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.nba-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    animation: nbaPulse 1.4s infinite;
+}
+
+@keyframes nbaPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.35); }
+}
+
+.nba-game-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    padding: 1rem;
+    transition: var(--bb-transition);
+    height: 100%;
+}
+
+.nba-game-card:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 183, 3, 0.45);
+    transform: translateY(-3px);
+}
+
+.nba-team-logo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+/* ==========================================================================
+   PRODUCTS PAGE & GALLERY MOTION ENHANCEMENTS
+   ========================================================================== */
+.products-hero-banner {
+    background: linear-gradient(120deg, #0f131a 0%, #1e293b 55%, #7c2d12 100%);
+    border-radius: 1.25rem;
+    padding: 2rem 2.25rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-pro-card {
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    border-radius: 1rem;
+    background: #fff;
+    transition: var(--bb-transition);
+    overflow: hidden;
+}
+
+.product-pro-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--bb-shadow-md);
+    border-color: rgba(255, 87, 34, 0.35);
+}
+
+.product-pro-card .product-img-box {
+    background: #f8fafc;
+    height: 215px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.product-pro-card .product-img-box img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.35s ease;
+}
+
+.product-pro-card:hover .product-img-box img {
+    transform: scale(1.06);
+}
+
+.category-pill-link {
+    display: inline-block;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: #fff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    transition: var(--bb-transition);
+}
+
+.category-pill-link:hover,
+.category-pill-link.active {
+    background: linear-gradient(135deg, #ff5722, #f59e0b);
+    color: #fff;
+    border-color: transparent;
+}
+
+/* ==========================================================================
+   ORDER TRACKING TIMELINE (4 STEPS + COLORFUL STATES)
+   ========================================================================== */
+.order-timeline {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 1.5rem 0 0.75rem;
+    padding: 0;
+}
+
+.order-timeline::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 10%;
+    right: 10%;
+    height: 4px;
+    background: #e2e8f0;
+    z-index: 0;
+    border-radius: 4px;
+}
+
+.timeline-step {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    text-align: center;
+    padding: 0 6px;
+}
+
+.timeline-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    background: #e2e8f0;
+    color: #64748b;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0.45rem;
+    transition: var(--bb-transition);
+}
+
+.timeline-step.done .timeline-icon {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+}
+
+.timeline-step.active .timeline-icon {
+    background: linear-gradient(135deg, #ff5722, #f59e0b);
+    color: #fff;
+    transform: scale(1.12);
+    box-shadow: 0 0 0 5px rgba(255, 87, 34, 0.22);
+}
+
+.timeline-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.timeline-step.done .timeline-label {
+    color: #059669;
+}
+
+.timeline-step.active .timeline-label {
+    color: #ea580c;
+}
+
+/* ==========================================================================
+   AUTH SOCIAL BUTTONS
+   ========================================================================== */
+.btn-social-google {
+    background: #fff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    font-weight: 600;
+    transition: var(--bb-transition);
+}
+
+.btn-social-google:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    box-shadow: var(--bb-shadow-sm);
+}
+
+.btn-social-facebook {
+    background: #1877f2;
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    transition: var(--bb-transition);
+}
+
+.btn-social-facebook:hover {
+    background: #166fe5;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(24, 119, 242, 0.35);
 }

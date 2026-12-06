@@ -93,7 +93,8 @@ class CartController {
             'fullname' => $_POST['fullname'],
             'phone' => $_POST['phone'],
             'address' => $_POST['address'],
-            'note' => $_POST['note']
+            'note' => $_POST['note'] ?? '',
+            'payment_method' => $_POST['payment_method'] ?? 'cod'
         ];
 
         $order_id = $orderModel->create($_SESSION['user_id'], $customer_info, $items_to_buy);
