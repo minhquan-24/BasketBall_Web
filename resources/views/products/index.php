@@ -62,8 +62,8 @@ $current_keyword = isset($_GET['keyword']) ? trim($_GET['keyword']) : '';
         <label for="sort" class="form-label mb-0 small fw-bold text-muted text-nowrap"><i class="bi bi-sort-down"></i> Sắp xếp:</label>
         <select class="form-select form-select-sm rounded-pill w-auto px-3" id="sort" name="sort" onchange="this.form.submit()">
             <option value="created_at_desc" <?php echo ($sort == 'created_at_desc' ? 'selected' : ''); ?>>Mới nhất</option>
-            <option value="price_asc" <?php echo ($sort == 'price_asc' ? 'selected' : ''); ?>>Giá: Tăng dần</option>
-            <option value="price_desc" <?php echo ($sort == 'price_desc' ? 'selected' : ''); ?>>Giá: Giảm dần</option>
+            <option value="price_asc" <?php echo ($sort == 'price_asc' ? 'selected' : ''); ?>>Tăng dần</option>
+            <option value="price_desc" <?php echo ($sort == 'price_desc' ? 'selected' : ''); ?>>Giảm dần</option>
         </select>
     </form>
 </div>
@@ -79,8 +79,8 @@ $current_keyword = isset($_GET['keyword']) ? trim($_GET['keyword']) : '';
                             <?php echo htmlspecialchars($usage_type); ?>
                         </span>
                     <?php endif; ?>
-                    <a href="index.php?controller=products&action=show&id=<?php echo $id; ?>" class="product-img-box text-decoration-none">
-                        <img src="<?php echo htmlspecialchars($image_url ?? 'images/wilson.png'); ?>" alt="<?php echo htmlspecialchars($name); ?>" onerror="this.src='images/wilson.png'">
+                    <a href="index.php?controller=products&action=show&id=<?php echo $id; ?>" class="product-img-box text-decoration-none" style="height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8fafc; padding: 12px;">
+                        <img src="<?php echo htmlspecialchars($image_url ?? 'images/wilson.png'); ?>" alt="<?php echo htmlspecialchars($name); ?>" style="max-height: 186px; max-width: 100%; width: auto; height: auto; object-fit: contain;" onerror="this.src='images/wilson.png'">
                     </a>
                     <div class="card-body d-flex flex-column p-3">
                         <?php if (!empty($category_name)): ?>

@@ -97,8 +97,8 @@ $display_products = (!empty($featured_products) && is_array($featured_products))
         <div class="col motion-gallery-item">
             <a href="index.php?controller=products&action=index&category_id=1" class="text-decoration-none">
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 product-pro-card">
-                    <div class="product-img-box" style="height: 210px;">
-                        <img src="images/lebron20-1.png" alt="Giày bóng rổ" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=60'">
+                    <div class="product-img-box" style="height: 200px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8fafc; padding: 12px;">
+                        <img src="images/lebron20-1.png" alt="Giày bóng rổ" style="max-height: 176px; max-width: 100%; width: auto; height: auto; object-fit: contain;" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=60'">
                     </div>
                     <div class="card-body text-center bg-dark text-white py-3">
                         <h5 class="card-title fw-bold mb-0">Giày Bóng Rổ</h5>
@@ -109,8 +109,8 @@ $display_products = (!empty($featured_products) && is_array($featured_products))
         <div class="col motion-gallery-item">
             <a href="index.php?controller=products&action=index&category_id=2" class="text-decoration-none">
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 product-pro-card">
-                    <div class="product-img-box" style="height: 210px;">
-                        <img src="images/wilson.png" alt="Bóng thi đấu" onerror="this.src='https://images.unsplash.com/photo-1515523110800-9415d13b84a8?auto=format&fit=crop&w=500&q=60'">
+                    <div class="product-img-box" style="height: 200px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8fafc; padding: 12px;">
+                        <img src="images/wilson.png" alt="Bóng thi đấu" style="max-height: 176px; max-width: 100%; width: auto; height: auto; object-fit: contain;" onerror="this.src='https://images.unsplash.com/photo-1515523110800-9415d13b84a8?auto=format&fit=crop&w=500&q=60'">
                     </div>
                     <div class="card-body text-center bg-dark text-white py-3">
                         <h5 class="card-title fw-bold mb-0">Bóng Thi Đấu</h5>
@@ -121,8 +121,8 @@ $display_products = (!empty($featured_products) && is_array($featured_products))
         <div class="col motion-gallery-item">
             <a href="index.php?controller=products&action=index&category_id=3" class="text-decoration-none">
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 product-pro-card">
-                    <div class="product-img-box" style="height: 210px;">
-                        <img src="images/lakerjersey.jpg" alt="Jersey NBA" onerror="this.src='images/celtic.jpg'">
+                    <div class="product-img-box" style="height: 200px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8fafc; padding: 12px;">
+                        <img src="images/lakerjersey.jpg" alt="Jersey NBA" style="max-height: 176px; max-width: 100%; width: auto; height: auto; object-fit: contain;" onerror="this.src='images/celtic.jpg'">
                     </div>
                     <div class="card-body text-center bg-dark text-white py-3">
                         <h5 class="card-title fw-bold mb-0">Áo Đấu Jersey</h5>
@@ -133,8 +133,8 @@ $display_products = (!empty($featured_products) && is_array($featured_products))
         <div class="col motion-gallery-item">
             <a href="index.php?controller=products&action=index&category_id=4" class="text-decoration-none">
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 product-pro-card">
-                    <div class="product-img-box" style="height: 210px;">
-                        <img src="images/elite1.jpg" alt="Phụ kiện" onerror="this.src='images/elite4.png'">
+                    <div class="product-img-box" style="height: 200px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8fafc; padding: 12px;">
+                        <img src="images/elite1.jpg" alt="Phụ kiện" style="max-height: 176px; max-width: 100%; width: auto; height: auto; object-fit: contain;" onerror="this.src='images/elite4.png'">
                     </div>
                     <div class="card-body text-center bg-dark text-white py-3">
                         <h5 class="card-title fw-bold mb-0">Túi &amp; Phụ Kiện</h5>
@@ -175,8 +175,8 @@ $display_products = (!empty($featured_products) && is_array($featured_products))
                         <span class="badge bg-danger position-absolute top-0 end-0 m-3 z-1 rounded-pill px-2 py-1"><?php echo htmlspecialchars($prod_badge); ?></span>
                     <?php endif; ?>
 
-                    <a href="index.php?controller=products&action=show&id=<?php echo $prod_id; ?>" class="product-img-box text-decoration-none">
-                        <img src="<?php echo htmlspecialchars($prod_img); ?>" alt="<?php echo htmlspecialchars($prod_name); ?>" onerror="this.src='images/wilson.png'">
+                    <a href="index.php?controller=products&action=show&id=<?php echo $prod_id; ?>" class="product-img-box text-decoration-none" style="height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8fafc; padding: 12px;">
+                        <img src="<?php echo htmlspecialchars($prod_img); ?>" alt="<?php echo htmlspecialchars($prod_name); ?>" style="max-height: 186px; max-width: 100%; width: auto; height: auto; object-fit: contain;" onerror="this.src='images/wilson.png'">
                     </a>
 
                     <div class="card-body d-flex flex-column">
@@ -296,14 +296,14 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="d-flex align-items-center gap-2">
-                            <img src="${g.away.logo}" alt="${g.away.abbr}" class="nba-team-logo">
+                            <img src="${g.away.logo}" alt="${g.away.abbr}" class="nba-team-logo" style="width:32px;height:32px;object-fit:contain;flex-shrink:0;">
                             <span class="fw-bold">${g.away.abbr}</span>
                         </div>
                         <span class="fs-5 fw-bold ${g.isLive ? 'text-warning' : ''}">${g.away.score}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <img src="${g.home.logo}" alt="${g.home.abbr}" class="nba-team-logo">
+                            <img src="${g.home.logo}" alt="${g.home.abbr}" class="nba-team-logo" style="width:32px;height:32px;object-fit:contain;flex-shrink:0;">
                             <span class="fw-bold">${g.home.abbr}</span>
                         </div>
                         <span class="fs-5 fw-bold ${g.isLive ? 'text-warning' : ''}">${g.home.score}</span>
